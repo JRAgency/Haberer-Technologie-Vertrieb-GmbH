@@ -1,0 +1,44 @@
+# ---------------------------------------------
+# Haberer Technologie & Vertrieb GmbH – .gitignore
+# Statische Website (HTML/CSS/JS) – kein Build-Prozess nötig
+# ---------------------------------------------
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editoren / IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+
+# Abhängigkeiten & Build-Artefakte (falls künftig ein Toolchain hinzukommt)
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+coverage/
+.cache/
+.parcel-cache/
+
+# Umgebungsvariablen / Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Lokale Claude-/Tooling-Artefakte (Dev-Server-Konfig bleibt erhalten)
+.claude/settings.local.json
