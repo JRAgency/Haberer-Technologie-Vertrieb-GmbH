@@ -743,16 +743,37 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate
   display: grid; grid-template-columns: 1fr auto; gap: 1.6rem 2.4rem; align-items: center;
 }
 .cookie__title { font-family: var(--f-display); font-weight: 600; color: #fff; font-size: 1.15rem; margin-bottom: .5rem; }
-.cookie__text { font-size: .92rem; color: #a9b4cc; max-width: 640px; }
-.cookie__text a { color: var(--blue-300); text-decoration: underline; }
+.cookie__text { font-size: .93rem; color: #b7c1d8; max-width: 640px; }
+.cookie__text a { color: #9db8ff; text-decoration: underline; text-underline-offset: 2px; }
+.cookie__text a:hover { color: #fff; }
 .cookie__actions { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
 .cookie__actions .btn { white-space: nowrap; }
-.cookie__link-btn { background: none; border: none; color: #9fb0d0; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .6em .4em; text-decoration: underline; }
-.cookie__link-btn:hover { color: #fff; }
+
+/* Button-Hierarchie im Banner – hoher Kontrast auf dunklem Grund (WCAG AA/AAA) */
+.cookie .js-accept {              /* Primär: „Alle akzeptieren" */
+  --btn-bg: var(--blue-600); --btn-fg: #ffffff; border-color: var(--blue-600);
+}
+.cookie .js-accept:hover { --btn-bg: var(--blue-500); border-color: var(--blue-500); }
+.cookie .btn--ghost {            /* Sekundär: „Nur notwendige" */
+  --btn-bg: rgba(255,255,255,.07); --btn-fg: #ffffff;
+  border-color: rgba(255,255,255,.55);
+}
+.cookie .btn--ghost:hover {
+  --btn-bg: rgba(255,255,255,.16); --btn-fg: #ffffff;
+  border-color: #ffffff; box-shadow: none;
+}
+.cookie__link-btn {              /* Tertiär: „Einstellungen" */
+  background: none; border: none; color: #d3dcee; font-weight: 600; font-size: .9rem;
+  cursor: pointer; padding: .7em .55em; text-decoration: underline; text-underline-offset: 3px;
+  border-radius: var(--radius-sm); transition: color .25s var(--ease);
+}
+.cookie__link-btn:hover { color: #ffffff; }
+
 @media (max-width: 860px){
   .cookie__card { grid-template-columns: 1fr; gap: 1.2rem; }
   .cookie__actions { width: 100%; }
-  .cookie__actions .btn { flex: 1; justify-content: center; }
+  .cookie__actions .btn { flex: 1 1 auto; justify-content: center; min-height: 46px; }
+  .cookie__link-btn { flex: 1 1 100%; order: 3; text-align: center; }
 }
 
 /* Consent-Einstellungen (Panel) */
